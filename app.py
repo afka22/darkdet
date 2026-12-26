@@ -69,16 +69,44 @@ def turn_configured():
     return any(os.environ.get(k) for k in ('HF_TOKEN', 'CLOUDFLARE_TURN_KEY_ID', 'TWILIO_ACCOUNT_SID', 'TURN_URL'))
 
 
+STUN = [{'urls': ['stun:stun.l.google.com:19302']}]
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def cloudflare_ice(key_id, secret):
+    # kredensial TURN sementara (2 jam) dari Cloudflare Realtime
+    import json
+    import urllib.parse
+    import urllib.request
+    req = urllib.request.Request(
+        f'https://rtc.live.cloudflare.com/v1/turn/keys/{urllib.parse.quote(key_id, safe="")}'
+        '/credentials/generate-ice-servers',
+        data=json.dumps({'ttl': 7200}).encode(), method='POST',
+        headers={'Authorization': f'Bearer {secret}', 'Content-Type': 'application/json',
+                 'User-Agent': 'darkdet'})
+    with urllib.request.urlopen(req, timeout=10) as r:
+        return json.loads(r.read())['iceServers']
+
+
 def ice_servers():
     """STUN Google + TURN (perantara) bila dikonfigurasi lewat secrets:
-    HF_TOKEN (TURN gratis Hugging Face), Cloudflare/Twilio, atau TURN_URL/TURN_USER/TURN_PASS."""
+    CLOUDFLARE_TURN_KEY_ID/CLOUDFLARE_TURN_KEY_API_TOKEN, TURN_URL/TURN_USER/TURN_PASS, atau HF_TOKEN/Twilio."""
     turn_configured()
     if os.environ.get('TURN_URL'):
-        return [{'urls': ['stun:stun.l.google.com:19302']},
-                {'urls': [u.strip() for u in os.environ['TURN_URL'].split(',')],
-                 'username': os.environ.get('TURN_USER', ''), 'credential': os.environ.get('TURN_PASS', '')}]
-    from streamlit_webrtc import get_available_ice_servers
-    return get_available_ice_servers()
+        return STUN + [{'urls': [u.strip() for u in os.environ['TURN_URL'].split(',')],
+                        'username': os.environ.get('TURN_USER', ''), 'credential': os.environ.get('TURN_PASS', '')}]
+    kid, sec = os.environ.get('CLOUDFLARE_TURN_KEY_ID'), os.environ.get('CLOUDFLARE_TURN_KEY_API_TOKEN')
+    if kid and sec:
+        try:
+            ice = cloudflare_ice(kid.strip(), sec.strip())
+            return ice if isinstance(ice, list) else [ice]
+        except Exception as e:
+            st.warning(f'Gagal mengambil kredensial TURN Cloudflare ({type(e).__name__}: {e}). Cek isi Secrets.')
+    try:
+        from streamlit_webrtc import get_available_ice_servers
+        return get_available_ice_servers()
+    except Exception:
+        return STUN
 
 
 def counts_text(counts):
@@ -394,8 +422,8 @@ with tab_web:
         webrtc_streamer(key='darkdet-webrtc', mode=WebRtcMode.SENDRECV, video_frame_callback=video_frame_callback,
                         media_stream_constraints={'video': True, 'audio': False}, async_processing=True,
                         rtc_configuration={'iceServers': ice_servers()})
-    except ImportError:
-        st.warning('Paket `streamlit-webrtc` belum terpasang.')
+    except ImportError as e:
+        st.warning(f'Komponen webcam browser tidak bisa dimuat ({e}).')
     if st.toggle('📸 Ambil foto dengan kamera (cadangan bila WebRTC gagal)', value=False):
         shot = st.camera_input('Ambil foto')
         if shot is not None:
