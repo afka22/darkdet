@@ -54,13 +54,31 @@ def decode_upload(f):
     return cv2.imdecode(np.frombuffer(f.getvalue(), np.uint8), cv2.IMREAD_COLOR | cv2.IMREAD_IGNORE_ORIENTATION)
 
 
+TURN_KEYS = ('HF_TOKEN', 'CLOUDFLARE_TURN_KEY_ID', 'CLOUDFLARE_TURN_KEY_API_TOKEN', 'TWILIO_ACCOUNT_SID',
+             'TWILIO_AUTH_TOKEN', 'TURN_URL', 'TURN_USER', 'TURN_PASS')
+
+
+def turn_configured():
+    # secrets Streamlit Cloud (atau variabel lingkungan) -> os.environ, agar terbaca streamlit-webrtc
+    try:
+        for k in TURN_KEYS:
+            if k in st.secrets and not os.environ.get(k):
+                os.environ[k] = str(st.secrets[k])
+    except Exception:
+        pass  # tidak ada secrets.toml (mis. dijalankan lokal)
+    return any(os.environ.get(k) for k in ('HF_TOKEN', 'CLOUDFLARE_TURN_KEY_ID', 'TWILIO_ACCOUNT_SID', 'TURN_URL'))
+
+
 def ice_servers():
-    # STUN gratis Google; TURN opsional lewat variabel lingkungan / secret Space (TURN_URL, TURN_USER, TURN_PASS)
-    servers = [{'urls': ['stun:stun.l.google.com:19302']}]
+    """STUN Google + TURN (perantara) bila dikonfigurasi lewat secrets:
+    HF_TOKEN (TURN gratis Hugging Face), Cloudflare/Twilio, atau TURN_URL/TURN_USER/TURN_PASS."""
+    turn_configured()
     if os.environ.get('TURN_URL'):
-        servers.append({'urls': [u.strip() for u in os.environ['TURN_URL'].split(',')],
-                        'username': os.environ.get('TURN_USER', ''), 'credential': os.environ.get('TURN_PASS', '')})
-    return servers
+        return [{'urls': ['stun:stun.l.google.com:19302']},
+                {'urls': [u.strip() for u in os.environ['TURN_URL'].split(',')],
+                 'username': os.environ.get('TURN_USER', ''), 'credential': os.environ.get('TURN_PASS', '')}]
+    from streamlit_webrtc import get_available_ice_servers
+    return get_available_ice_servers()
 
 
 def counts_text(counts):
@@ -356,8 +374,11 @@ with tab_live:
 # ---------------- Tab Webcam browser (WebRTC) ----------------
 with tab_web:
     st.subheader('Live webcam langsung dari browser')
-    st.caption('Kamera perangkat Anda dikirim ke server lewat WebRTC, diproses (enhancement + YOLOv11), lalu dikirim balik. '
-               'Cocok untuk versi online. Bila koneksi gagal (jaringan memblokir WebRTC), gunakan foto kamera di bawah.')
+    st.caption('Kamera perangkat Anda dikirim ke server lewat WebRTC, diproses (enhancement + YOLOv11), lalu dikirim balik.')
+    if not turn_configured():
+        st.info('Server perantara (TURN) belum diatur, jadi live webcam bisa gagal tersambung '
+                '(*Connection is taking longer than expected*) di jaringan seluler/kampus. '
+                'Sementara itu, pakai **📸 Ambil foto** di bawah.')
     shared = webrtc_shared()
     shared.update(P=P, view=view)
     try:
