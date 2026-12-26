@@ -147,11 +147,19 @@ h1, h2, h3, h4 {{ letter-spacing: -.4px; color: {INK}; }}
   box-shadow: 0 12px 30px -10px rgba(43,42,122,.9); border: 3px solid rgba(255,255,255,.85);
 }}
 @media (max-width: 900px) {{
-  .dd-hero {{ height: 300px; }}
-  [data-testid="stMain"] {{ padding-left: 10px; padding-right: 10px; }}
-  .dd-hero .title {{ top: 80px; width: 80%; }} .dd-hero .sub {{ width: 80%; top: 190px; }}
+  [data-testid="stMain"] {{ padding-left: 8px; padding-right: 8px; }}
+  [data-testid="stMainBlockContainer"], .block-container {{ border-radius: 22px; padding: 1rem .9rem 1.6rem !important; margin-top: 1rem; }}
+  /* hero di HP: teks mengalir biasa (tidak absolut) agar tidak saling menumpuk */
+  .dd-hero {{ height: auto; min-height: 0; padding: 62px 20px 26px; border-radius: 22px; }}
   .dd-hero .card, .dd-hero .glass, .dd-hero .bar, .dd-hero .logo {{ display: none; }}
-  [data-testid="stMainBlockContainer"], .block-container {{ border-radius: 22px; padding: 1rem !important; margin-top: 1rem; }}
+  .dd-hero::after {{ content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.62), rgba(0,0,0,.15)); }}
+  .dd-hero .title, .dd-hero .sub {{ position: relative; z-index: 1; top: auto; left: auto; width: 100%; max-width: 30rem; }}
+  .dd-hero .pill {{ z-index: 2; }}
+  .dd-hero .title {{ font-size: clamp(1.9rem, 8.5vw, 2.6rem); letter-spacing: -1px; }}
+  .dd-hero .sub {{ margin-top: 12px; font-size: .92rem; }}
+  .dd-hero .pill {{ top: 14px; padding: 6px 12px; font-size: .74rem; white-space: nowrap; }}
+  .dd-hero .pill.l {{ left: 12px; }} .dd-hero .pill.r {{ right: 12px; }}
+  [role="tab"] {{ padding: 7px 13px !important; }}
 }}
 </style>
 """
