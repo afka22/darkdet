@@ -1,0 +1,5 @@
+events/
+weights/export/
+__pycache__/
+*.pyc
+.claude/

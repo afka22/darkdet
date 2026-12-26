@@ -1,0 +1,11 @@
+light_name,train,val,test
+Low,168,35,38
+Ambient,1469,315,314
+Object,351,76,71
+Single,533,116,113
+Weak,495,105,105
+Strong,1441,307,311
+Screen,115,24,26
+Window,254,54,55
+Shadow,40,7,9
+Twilight,293,62,61

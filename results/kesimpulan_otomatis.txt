@@ -1,0 +1,11 @@
+[yolo11n] mAP@0.5:0.95 — tanpa enhancement 0.3440, CLAHE 0.3422 (-0.0018), Zero-DCE++ 0.3346 (-0.0094), Adaptif 0.3292. Skenario tunggal terbaik: A. Tanpa enhancement.
+[yolo11n] FPS pipeline — tanpa 84.5, CLAHE 46.3, Zero-DCE++ 25.4, Adaptif 68.4.
+[yolo11n] Selisih CLAHE vs Zero-DCE++ < 1 poin (-0.0075); sesuai kriteria 3.6d, CLAHE (lebih cepat) lebih layak untuk real-time.
+[yolo11n] Aturan adaptif: Sangat gelap → B. CLAHE, Gelap → A. Tanpa enhancement, Redup → A. Tanpa enhancement, Cukup terang → A. Tanpa enhancement.
+[yolo11s] mAP@0.5:0.95 — tanpa enhancement 0.4527, CLAHE 0.4302 (-0.0225), Zero-DCE++ 0.4466 (-0.0061), Adaptif 0.4377. Skenario tunggal terbaik: A. Tanpa enhancement.
+[yolo11s] FPS pipeline — tanpa 40.3, CLAHE 46.5, Zero-DCE++ 37.6, Adaptif 38.5.
+[yolo11s] Zero-DCE++ unggul 0.0165 mAP@0.5:0.95; CLAHE lebih cepat.
+[yolo11s] Aturan adaptif: Sangat gelap → C. Zero-DCE++, Gelap → A. Tanpa enhancement, Redup → A. Tanpa enhancement, Cukup terang → C. Zero-DCE++.
+[yolo11n] Skenario terbaik per kondisi cahaya: Ambient: B. CLAHE, Low: B. CLAHE, Object: B. CLAHE, Screen: A. Tanpa enhancement, Shadow: B. CLAHE, Single: B. CLAHE, Strong: A. Tanpa enhancement, Twilight: C. Zero-DCE++, Weak: C. Zero-DCE++, Window: C. Zero-DCE++.
+Korelasi Spearman kualitas citra vs mAP: NIQE ρ=-0.28 (p=0.129), BRISQUE ρ=-0.32 (p=0.085), entropi ρ=0.34 (p=0.069), kecerahan ρ=0.47 (p=0.008).
+Parameter CLAHE: clipLimit=3.0, tileGridSize=16x16.

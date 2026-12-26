@@ -1,0 +1,13 @@
+cpu,bagian,mode,backend,imgsz,ms,FPS_setara
+Intel(R) Celeron(R) N5100 @ 1.10GHz,enhancement,raw,-,640,1.023260011182477,977.2687186753269
+Intel(R) Celeron(R) N5100 @ 1.10GHz,enhancement,clahe,-,640,8.717966665669033,114.70564620738408
+Intel(R) Celeron(R) N5100 @ 1.10GHz,enhancement,zerodce,-,640,86.49026666147013,11.561994645178752
+Intel(R) Celeron(R) N5100 @ 1.10GHz,deteksi,raw,pytorch,320,118.13428666597854,8.464942974832299
+Intel(R) Celeron(R) N5100 @ 1.10GHz,deteksi,raw,pytorch,416,149.17681333220875,6.7034546298629785
+Intel(R) Celeron(R) N5100 @ 1.10GHz,deteksi,raw,pytorch,640,402.73087333577377,2.4830477775818736
+Intel(R) Celeron(R) N5100 @ 1.10GHz,deteksi,raw,onnx,320,87.23745334039752,11.462966440549733
+Intel(R) Celeron(R) N5100 @ 1.10GHz,deteksi,raw,onnx,416,140.81151999998838,7.101691679772241
+Intel(R) Celeron(R) N5100 @ 1.10GHz,deteksi,raw,onnx,640,523.858479996367,1.9089124986712729
+Intel(R) Celeron(R) N5100 @ 1.10GHz,deteksi,raw,openvino,320,95.53187334289153,10.467710566197217
+Intel(R) Celeron(R) N5100 @ 1.10GHz,deteksi,raw,openvino,416,207.9510666662827,4.808823614282237
+Intel(R) Celeron(R) N5100 @ 1.10GHz,deteksi,raw,openvino,640,358.47546665463597,2.789591179927034

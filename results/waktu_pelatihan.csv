@@ -1,0 +1,7 @@
+model,epoch_dijalankan,waktu_menit
+yolo11n_raw,11,12.833333333333334
+yolo11n_clahe,11,13.983333333333333
+yolo11n_zerodce,11,14.0
+yolo11s_raw,11,15.05
+yolo11s_clahe,11,15.083333333333334
+yolo11s_zerodce,11,15.116666666666667
