@@ -81,6 +81,14 @@ code, pre, .stCode * {{ font-family: ui-monospace, Consolas, monospace !importan
 [data-testid="stMetricValue"] {{ font-weight: 600; letter-spacing: -1px; color: {INK}; }}
 [data-testid="stMetricLabel"] p {{ color: #6b6a80; font-size: .85rem; }}
 
+/* media tidak boleh melebihi lebar layar; video/gambar tegak dibatasi tingginya */
+[data-testid="stMain"] {{ overflow-x: hidden; }}
+[data-testid="stImage"] img, [data-testid="stImageContainer"] img {{
+  max-width: 100% !important; height: auto !important; max-height: 70vh; object-fit: contain;
+}}
+[data-testid="stVideo"], video {{ max-width: 100% !important; max-height: 70vh; border-radius: 18px; background: #000; }}
+[data-testid="stImage"], [data-testid="stImageContainer"] {{ max-width: 100% !important; }}
+
 /* gambar & tombol */
 [data-testid="stImage"] img, [data-testid="stImageContainer"] img {{ border-radius: 18px; }}
 .stButton > button, .stDownloadButton > button, [data-testid="stBaseButton-secondary"],
@@ -148,7 +156,7 @@ h1, h2, h3, h4 {{ letter-spacing: -.4px; color: {INK}; }}
 }}
 @media (max-width: 900px) {{
   [data-testid="stMain"] {{ padding-left: 8px; padding-right: 8px; }}
-  [data-testid="stMainBlockContainer"], .block-container {{ border-radius: 22px; padding: 1rem .9rem 1.6rem !important; margin-top: 1rem; }}
+  [data-testid="stMainBlockContainer"], .block-container {{ border-radius: 22px; padding: 1rem .9rem 1.6rem !important; margin-top: 3.2rem; }}
   /* hero di HP: teks mengalir biasa (tidak absolut) agar tidak saling menumpuk */
   .dd-hero {{ height: auto; min-height: 0; padding: 62px 20px 26px; border-radius: 22px; }}
   .dd-hero .card, .dd-hero .glass, .dd-hero .bar, .dd-hero .logo {{ display: none; }}

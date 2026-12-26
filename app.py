@@ -202,7 +202,7 @@ with tab_vid:
                 rows.append(dict(frame=i, detik=i / fps_in, objek=len(r['names']), kecerahan=r['brightness'],
                                  enhancement=r['used'], t_ms=r['t_enh'] + r['t_det'], **r['counts']))
                 if len(rows) % 10 == 1:
-                    preview.image(to_rgb(out), caption=f'frame {i}', width=480)
+                    preview.image(to_rgb(out), caption=f'Pratinjau frame {i}', use_container_width=True)
             i += 1
             bar.progress(min(1.0, i / max(1, total)), f'frame {i}/{total}')
         cap.release(); writer.close(); bar.empty(); preview.empty()
